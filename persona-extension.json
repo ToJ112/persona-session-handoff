@@ -1,0 +1,53 @@
+{
+  "manifest_version": 1,
+  "id": "session-handoff",
+  "name": "Session handoff",
+  "version": "0.1.0",
+  "description": "When a Claude Code session hits an upstream 503 or a quota cool-down, start a brand-new clean session that reads the old conversation and carries on, instead of risking `--resume`.",
+  "engines": {"extension_protocol": 1, "plugin_protocol": 1},
+  "runtime": {
+    "command": {
+      "linux-amd64": "bin/session-handoff-linux-amd64",
+      "linux-arm64": "bin/session-handoff-linux-arm64",
+      "darwin-amd64": "bin/session-handoff-darwin-amd64",
+      "darwin-arm64": "bin/session-handoff-darwin-arm64"
+    }
+  },
+  "activation_events": ["on_startup"],
+  "contributes": {
+    "ui": [
+      {"id": "handoff", "title": "Session handoff", "placement": "nav_page", "icon": "refresh"}
+    ],
+    "events": [
+      {"id": "agents", "subscribe": ["agent.changed"]}
+    ]
+  },
+  "configuration": {
+    "type": "object",
+    "properties": {
+      "remind_enabled": {"type": "boolean", "title": "Offer a handoff on 503 / quota cool-down", "default": true},
+      "confirm_channel": {
+        "type": "string", "title": "How to ask for confirmation", "default": "both",
+        "oneOf": [
+          {"const": "both", "title": "Needs-you card and notification"},
+          {"const": "decision", "title": "Needs-you card only"},
+          {"const": "notify", "title": "Notification only"}
+        ]
+      },
+      "recent_turns": {"type": "integer", "title": "Recent turns to carry over", "default": 6, "minimum": 1, "maximum": 30},
+      "max_context_chars": {"type": "integer", "title": "Max characters of conversation in the handoff prompt", "default": 12000, "minimum": 2000, "maximum": 60000},
+      "cooldown_minutes": {"type": "integer", "title": "Do not offer again for the same session within (minutes)", "default": 30, "minimum": 1, "maximum": 1440},
+      "poll_seconds": {"type": "integer", "title": "Fallback scan interval (seconds)", "default": 90, "minimum": 30, "maximum": 3600},
+      "prompt_language": {
+        "type": "string", "title": "Language of notifications and the handoff prompt", "default": "zh",
+        "oneOf": [
+          {"const": "zh", "title": "中文"},
+          {"const": "en", "title": "English"}
+        ]
+      }
+    }
+  },
+  "permissions": {
+    "hub": ["agents.read", "agents.control", "decisions.raise", "notify", "launchers.read"]
+  }
+}

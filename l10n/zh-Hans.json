@@ -1,0 +1,12 @@
+{"name": "会话交接",
+ "description": "Claude Code 会话遇到上游 503 或额度冷却时，不走 --resume，而是新开一个干净会话，让它读取原对话继续工作。",
+ "configuration": {
+   "remind_enabled": {"title": "遇到 503 / 额度冷却时提醒接管"},
+   "confirm_channel": {"title": "确认方式", "choices": {"both": "待你处理卡片 + 通知", "decision": "仅待你处理卡片", "notify": "仅通知"}},
+   "recent_turns": {"title": "带过去的最近轮数"},
+   "max_context_chars": {"title": "交接 prompt 中对话内容的最大字符数"},
+   "cooldown_minutes": {"title": "同一会话多久内不重复提醒（分钟）"},
+   "poll_seconds": {"title": "兜底扫描间隔（秒）"},
+   "prompt_language": {"title": "通知与交接 prompt 的语言", "choices": {"zh": "中文", "en": "English"}}
+ },
+ "ui": {"handoff": "会话交接"}}

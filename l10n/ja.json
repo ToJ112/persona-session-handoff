@@ -1,0 +1,12 @@
+{"name": "セッション引き継ぎ",
+ "description": "Claude Code セッションが上流の 503 やクォータのクールダウンで止まったとき、--resume を使わず、新しいクリーンなセッションが元の会話を読んで作業を続けます。",
+ "configuration": {
+   "remind_enabled": {"title": "503 / クォータ制限時に引き継ぎを提案"},
+   "confirm_channel": {"title": "確認方法", "choices": {"both": "要対応カードと通知", "decision": "要対応カードのみ", "notify": "通知のみ"}},
+   "recent_turns": {"title": "引き継ぐ直近のターン数"},
+   "max_context_chars": {"title": "引き継ぎプロンプトの会話の最大文字数"},
+   "cooldown_minutes": {"title": "同じセッションを再提案しない時間（分）"},
+   "poll_seconds": {"title": "バックアップのスキャン間隔（秒）"},
+   "prompt_language": {"title": "通知と引き継ぎプロンプトの言語", "choices": {"zh": "中文", "en": "English"}}
+ },
+ "ui": {"handoff": "セッション引き継ぎ"}}

@@ -1,0 +1,12 @@
+{"name": "Session handoff",
+ "description": "When a Claude Code session hits an upstream 503 or a quota cool-down, start a brand-new clean session that reads the old conversation and carries on, instead of risking --resume.",
+ "configuration": {
+   "remind_enabled": {"title": "Offer a handoff on 503 / quota cool-down"},
+   "confirm_channel": {"title": "How to ask for confirmation", "choices": {"both": "Needs-you card and notification", "decision": "Needs-you card only", "notify": "Notification only"}},
+   "recent_turns": {"title": "Recent turns to carry over"},
+   "max_context_chars": {"title": "Max characters of conversation in the handoff prompt"},
+   "cooldown_minutes": {"title": "Do not offer again for the same session within (minutes)"},
+   "poll_seconds": {"title": "Fallback scan interval (seconds)"},
+   "prompt_language": {"title": "Language of notifications and the handoff prompt", "choices": {"zh": "中文", "en": "English"}}
+ },
+ "ui": {"handoff": "Session handoff"}}
